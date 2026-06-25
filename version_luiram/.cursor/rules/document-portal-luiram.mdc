@@ -1,0 +1,17 @@
+﻿---
+description: Contexto y trazabilidad del Document Portal (version_luiram)
+alwaysApply: true
+---
+
+# Document Portal — version_luiram
+
+Al trabajar en este proyecto:
+
+1. **Escribir código solo** dentro de `version_luiram/`.
+2. **Consultar** `version_luiram/PLAN.md` para la fase actual y marcar avance al terminar cada sesión.
+3. **Leer** la raíz del repo (`../api`, `../src`, `../utils`, etc.) como referencia; no copiar masivamente.
+4. **Actualizar** `version_luiram/AGENTS.md` sección "Progreso actual" al completar una fase.
+5. **No commitear** `.env`, `env/`, `data/`, `faiss_index/`, `logs/`.
+
+Fase activa actual: **1** — exception, logger, config_loader, config.yaml
+
