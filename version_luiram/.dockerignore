@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+env/
+venv/
+.git/
+.github/
+.cursor/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Runtime data (mount volumes or recreate in container)
+data/
+faiss_index/
+logs/
+*.faiss
+*.pkl
+
+# Secrets — pass via docker run --env-file .env
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
