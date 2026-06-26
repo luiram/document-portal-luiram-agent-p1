@@ -19,11 +19,11 @@ Reconstruir paso a paso el Document Portal (análisis de PDFs, comparación de d
 
 ## Progreso actual
 
-- **Fase activa:** 11 (Dockerfile + prueba local)
+- **Fase activa:** 12 (despliegue AWS ECS)
 - **Última sesión:** 25 jun 2026
-- **Completado:** Fase 10 — 3 tests pytest OK; workflow CI plantilla en `version_luiram/.github/workflows/ci.yaml`
+- **Completado:** Fase 11 — `Dockerfile` + `.dockerignore` (verificación local requiere Docker Desktop)
 - **Config actual:** embeddings `models/gemini-embedding-001`, LLM Groq `llama-3.3-70b-versatile`, `LLM_PROVIDER=groq`
-- **Siguiente:** Fase 11 — Docker
+- **Siguiente:** Fase 12 — AWS ECS + credenciales GitHub
 - **Detalle por fase:** ver checklist en [PLAN.md](./PLAN.md)
 
 ## Convenciones

@@ -18,7 +18,7 @@
 | 8 | ConversationalRAG (chat FAISS) | [x] |
 | 9 | FastAPI + templates + static | [x] |
 | 10 | Pytest + GitHub Actions CI | [x] |
-| 11 | Dockerfile + prueba local | [ ] |
+| 11 | Dockerfile + prueba local | [x] archivos listos; verificar con `docker build` cuando Docker esté instalado |
 | 12 | Despliegue AWS ECS | [ ] |
 
 **Leyenda:** `[ ]` pendiente · `[~]` en curso · `[x]` completada
@@ -29,6 +29,7 @@
 
 | Fecha | Fase | Notas |
 |-------|------|-------|
+| 25 jun 2026 | 11 | Dockerfile + .dockerignore en version_luiram |
 | 25 jun 2026 | 10 | tests/test_unit_cases.py — 3 tests OK; workflow CI en `.github/workflows/ci.yaml` |
 | 25 jun 2026 | 9 | api/main.py + UI — `/health` 200, homepage con tabs |
 | 25 jun 2026 | 8 | retrieval.py — ConversationalRAG cargó FAISS y respondió vía cadena LCEL |
@@ -179,7 +180,26 @@ pytest tests/ -v
 
 ## Fase 11 — Docker
 
-- `Dockerfile`, `.dockerignore` — ref: `../Dockerfile`
+- [`Dockerfile`](Dockerfile) — Python 3.10-slim, `pip install`, uvicorn en `:8080`
+- [`.dockerignore`](.dockerignore) — excluye `env/`, `.env`, `data/`, `faiss_index/`
+
+**Verificación** (desde `version_luiram/`, con [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado):
+
+```powershell
+cd version_luiram
+docker build -t document-portal-luiram .
+docker run --rm -p 8080:8080 --env-file .env document-portal-luiram
+# http://127.0.0.1:8080/health
+```
+
+Opcional — persistir índices FAISS y uploads:
+
+```powershell
+docker run --rm -p 8080:8080 --env-file .env `
+  -v "${PWD}/data:/app/data" `
+  -v "${PWD}/faiss_index:/app/faiss_index" `
+  document-portal-luiram
+```
 
 ---
 
@@ -209,4 +229,4 @@ version_luiram/
 
 ## Próximo paso
 
-**Fase 11:** implementar `Dockerfile` y `.dockerignore`.
+**Fase 12:** despliegue AWS ECS (ECR, secrets, workflow `aws.yaml`).
