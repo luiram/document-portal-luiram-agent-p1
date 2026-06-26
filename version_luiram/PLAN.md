@@ -19,7 +19,7 @@
 | 9 | FastAPI + templates + static | [x] |
 | 10 | Pytest + GitHub Actions CI | [x] |
 | 11 | Dockerfile + prueba local | [x] archivos listos; verificar con `docker build` cuando Docker esté instalado |
-| 12 | Despliegue AWS ECS | [ ] |
+| 12 | Despliegue AWS ECS (Modo B) | [x] |
 
 **Leyenda:** `[ ]` pendiente · `[~]` en curso · `[x]` completada
 
@@ -29,6 +29,8 @@
 
 | Fecha | Fase | Notas |
 |-------|------|-------|
+| 26 jun 2026 | 12 | Teardown AWS Modo B completado (ECS, ECR, CloudWatch, secret programado 7d) |
+| 26 jun 2026 | 12 | Modo B AWS validado (ECS Fargate, ECR, Secrets); `IMPLEMENTACION-FASES.md` + skill Cursor |
 | 25 jun 2026 | 11 | Dockerfile + .dockerignore en version_luiram |
 | 25 jun 2026 | 10 | tests/test_unit_cases.py — 3 tests OK; workflow CI en `.github/workflows/ci.yaml` |
 | 25 jun 2026 | 9 | api/main.py + UI — `/health` 200, homepage con tabs |
@@ -203,10 +205,13 @@ docker run --rm -p 8080:8080 --env-file .env `
 
 ---
 
-## Fase 12 — AWS ECS
+## Fase 12 — AWS ECS (Modo B) [x]
 
-- Guía: `../instruction_for_deployment.txt`
-- ECR, ECS, Secrets Manager, IAM (`../incline_policy.json`)
+- Despliegue manual: Secrets Manager → ECR → IAM → ECS Fargate → probar → teardown
+- Retrospectiva: [`IMPLEMENTACION-FASES.md`](IMPLEMENTACION-FASES.md)
+- Skill Cursor: [`.cursor/skills/document-portal-luiram/`](../.cursor/skills/document-portal-luiram/SKILL.md)
+- Referencia: `../instruction_for_deployment.txt`, `../incline_policy.json`
+- Workflow `aws.yaml`: desactivado (Modo B)
 
 ---
 
@@ -229,4 +234,4 @@ version_luiram/
 
 ## Próximo paso
 
-**Fase 12:** despliegue AWS ECS (ECR, secrets, workflow `aws.yaml`).
+**Proyecto Fase 0–12 cerrado.** Teardown AWS Modo B completado (26 jun 2026). App disponible en local/Docker con `.env`. Referencia: `IMPLEMENTACION-FASES.md`, `TEARDOWN-AWS.md`.
