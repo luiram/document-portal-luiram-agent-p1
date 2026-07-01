@@ -1,4 +1,4 @@
-# Plan — Document Portal (version_luiram)
+# Plan — Document Portal
 
 > Copia viva del plan de implementación. Plan maestro en Cursor: `document_portal_paso_a_paso_351237bf.plan.md`
 
@@ -31,7 +31,7 @@
 |-------|------|-------|
 | 26 jun 2026 | 12 | Teardown AWS Modo B completado (ECS, ECR, CloudWatch, secret programado 7d) |
 | 26 jun 2026 | 12 | Modo B AWS validado (ECS Fargate, ECR, Secrets); `IMPLEMENTACION-FASES.md` + skill Cursor |
-| 25 jun 2026 | 11 | Dockerfile + .dockerignore en version_luiram |
+| 25 jun 2026 | 11 | Dockerfile + .dockerignore |
 | 25 jun 2026 | 10 | tests/test_unit_cases.py — 3 tests OK; workflow CI en `.github/workflows/ci.yaml` |
 | 25 jun 2026 | 9 | api/main.py + UI — `/health` 200, homepage con tabs |
 | 25 jun 2026 | 8 | retrieval.py — ConversationalRAG cargó FAISS y respondió vía cadena LCEL |
@@ -39,15 +39,15 @@
 | 25 jun 2026 | 6 | data_analysis.py — DocumentAnalyzer extrajo metadata JSON vía Groq LLM |
 | 25 jun 2026 | 5 | data_ingestion.py — ChatIngestor indexó sample.txt; `faiss_index/<session_id>/index.faiss` OK |
 | 24 jun 2026 | 2 | model/models.py, prompt/prompt_library.py — verificación OK |
-| 24 jun 2026 | 0a | Creados PLAN.md, AGENTS.md; regla en `version_luiram/.cursor/rules/` y copia en `.cursor/rules/` (raíz repo) |
+| 24 jun 2026 | 0a | Creados PLAN.md, AGENTS.md; regla en `.cursor/rules/` |
 
 ---
 
 ## Ubicación y reglas
 
-- **Trabajo:** `version_luiram/` (esta carpeta)
-- **Referencia (solo lectura):** raíz del repo (`api/`, `src/`, `utils/`, etc.)
-- **Regla Cursor (detectada por el IDE):** `.cursor/rules/document-portal-luiram.mdc` en la raíz del repo
+- **Trabajo:** raíz del repo (`api/`, `src/`, `utils/`, etc.)
+- **Referencia del curso (solo lectura):** rama `reference-original`
+- **Regla Cursor:** `.cursor/rules/document-portal-luiram.mdc`
 
 ---
 
@@ -57,11 +57,11 @@
 
 - [x] `PLAN.md`
 - [x] `AGENTS.md`
-- [x] `.cursor/rules/document-portal-luiram.mdc` (raíz del repo + copia en version_luiram)
+- [x] `.cursor/rules/document-portal-luiram.mdc`
 
 ### 0b — Dependencias [x]
 
-- [x] Carpeta `version_luiram/`
+- [x] Entorno en raíz del repo
 - [x] `conda create -p .\env python=3.10`
 - [x] `conda activate` con ruta absoluta
 - [x] `requirements.txt`, `setup.py`, `.gitignore`, `versions.py`
@@ -158,7 +158,6 @@ Endpoints: `GET /`, `GET /health`, `POST /analyze`, `POST /compare`, `POST /chat
 
 **Verificación:**
 ```powershell
-cd version_luiram
 uvicorn api.main:app --host 127.0.0.1 --port 8080 --reload
 # http://127.0.0.1:8080/health → {"status":"ok"}
 ```
@@ -172,11 +171,10 @@ uvicorn api.main:app --host 127.0.0.1 --port 8080 --reload
 
 **Verificación:**
 ```powershell
-cd version_luiram
 pytest tests/ -v
 ```
 
-**Nota GitHub:** El workflow activo está en [`.github/workflows/version_luiram-ci.yaml`](../.github/workflows/version_luiram-ci.yaml) (raíz del repo). La copia en `version_luiram/.github/workflows/ci.yaml` es plantilla de referencia.
+**Nota GitHub:** El workflow activo está en [`.github/workflows/ci.yaml`](.github/workflows/ci.yaml).
 
 ---
 
@@ -185,10 +183,9 @@ pytest tests/ -v
 - [`Dockerfile`](Dockerfile) — Python 3.10-slim, `pip install`, uvicorn en `:8080`
 - [`.dockerignore`](.dockerignore) — excluye `env/`, `.env`, `data/`, `faiss_index/`
 
-**Verificación** (desde `version_luiram/`, con [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado):
+**Verificación** (con [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado):
 
 ```powershell
-cd version_luiram
 docker build -t document-portal-luiram .
 docker run --rm -p 8080:8080 --env-file .env document-portal-luiram
 # http://127.0.0.1:8080/health
@@ -210,17 +207,16 @@ docker run --rm -p 8080:8080 --env-file .env `
 - Despliegue manual: Secrets Manager → ECR → IAM → ECS Fargate → probar → teardown
 - Retrospectiva: [`IMPLEMENTACION-FASES.md`](IMPLEMENTACION-FASES.md)
 - Skill Cursor: [`.cursor/skills/document-portal-luiram/`](../.cursor/skills/document-portal-luiram/SKILL.md)
-- Referencia: `../instruction_for_deployment.txt`, `../incline_policy.json`
+- Referencia del curso: rama `reference-original`
 - Workflow `aws.yaml`: desactivado (Modo B)
 
 ---
 
-## Estructura objetivo
+## Estructura del proyecto
 
 ```
-version_luiram/
-├── PLAN.md
-├── AGENTS.md
+.
+├── PLAN.md  AGENTS.md  IMPLEMENTACION-FASES.md
 ├── .cursor/rules/
 ├── api/main.py
 ├── config/config.yaml

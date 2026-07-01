@@ -1,19 +1,19 @@
-# Document Portal — version_luiram
+# Document Portal
 
 ## Objetivo
 
-Reconstruir paso a paso el Document Portal (análisis de PDFs, comparación de documentos y chat RAG con FAISS) **sin copiar masivamente** el código de referencia de la raíz del repo. El aprendizaje es implementar, validar y solo entonces consultar la referencia si hay bloqueo.
+Portal de documentos con análisis de PDFs, comparación y chat RAG (FAISS + LangChain + FastAPI).
 
 ## Carpetas
 
 | Rol | Ruta |
 |-----|------|
-| **Implementación (escribir aquí)** | `version_luiram/` |
-| **Referencia (solo lectura)** | `../api`, `../src`, `../utils`, `../config`, etc. |
+| **Implementación** | Raíz del repo (`api/`, `src/`, `utils/`, etc.) |
+| **Referencia del curso (solo lectura)** | Rama `reference-original` |
 
 ## Stack
 
-- Python 3.10 (Conda en `version_luiram/env/`)
+- Python 3.10 (Conda en `env/`)
 - LangChain, FastAPI, Uvicorn, FAISS
 - LLM/embeddings: Google Gemini + Groq (API keys en `.env`)
 
@@ -29,13 +29,13 @@ Reconstruir paso a paso el Document Portal (análisis de PDFs, comparación de d
 
 ## Convenciones
 
-1. No modificar archivos fuera de `version_luiram/` (salvo skill en `.cursor/skills/`, reglas y CI en raíz).
+1. Código en la raíz del repo; referencia del curso en rama `reference-original`.
 2. Validar cada fase con el comando de verificación antes de continuar.
 3. `.env` y `env/` nunca se commitean.
 4. Al completar una fase, actualizar el checklist en `PLAN.md` y esta sección.
 
 ## Cómo retomar en Cursor
 
-Di: *"Continúa el plan en version_luiram según PLAN.md y AGENTS.md"*
+Di: *"Continúa el plan según PLAN.md y AGENTS.md"*
 
 Para AWS o troubleshooting de despliegue, usar el skill **document-portal-luiram**.

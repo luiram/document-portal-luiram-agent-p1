@@ -1,5 +1,6 @@
-from setuptools import setup, find_packages
+﻿from setuptools import setup, find_packages
 from pathlib import Path
+
 
 def parse_requirements(filename):
     with open(filename, encoding="utf-8") as f:
@@ -9,11 +10,12 @@ def parse_requirements(filename):
             if line.strip() and not line.startswith("#") and not line.startswith("-e")
         ]
 
+
 setup(
-    name="document_portal",
-    author="Sunny Savita",
+    name="document_portal_luiram",
+    author="Luiram",
     version="0.1",
-    description="An intelligent document analysis and comparison system powered by LLMs",
+    description="Document Portal — análisis PDF, comparación y chat RAG",
     long_description=Path("README.md").read_text(encoding="utf-8"),
     long_description_content_type="text/markdown",
     packages=find_packages(exclude=["tests*", "examples*"]),

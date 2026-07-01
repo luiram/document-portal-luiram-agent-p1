@@ -1,8 +1,8 @@
-# Document Portal `version_luiram` — Registro de implementación por fases
+# Document Portal — Registro de implementación por fases
 
 > **Proyecto:** Document Portal (análisis PDF, comparación, chat RAG con FAISS)  
 > **Repo:** `luiram/document-portal-luiram-agent-p1`  
-> **Carpeta de trabajo:** `version_luiram/`  
+> **Referencia del curso:** rama `reference-original`  
 > **Región AWS (Modo B):** `us-east-2` (Ohio)  
 > **Fecha cierre Fase 12 Modo B:** 26 jun 2026
 
@@ -14,7 +14,7 @@
 |------|-----------|
 | App local (Conda + FastAPI) | ✅ 3 pestañas operativas |
 | Docker local | ✅ `docker build` + `docker run` |
-| CI GitHub Actions | ✅ `.github/workflows/version_luiram-ci.yaml` |
+| CI GitHub Actions | ✅ `.github/workflows/ci.yaml` |
 | AWS Modo B (manual) | ✅ ECS Fargate + ECR + Secrets Manager |
 | Workflow ECS automático | ❌ Desactivado a propósito (Modo B) |
 
@@ -43,7 +43,7 @@ python -c "import langchain, fastapi, faiss; print('OK')"
 
 | Dificultad | Solución |
 |------------|----------|
-| Confusión entre carpeta de trabajo y referencia en la raíz | Regla clara: **escribir solo en `version_luiram/`**, referencia en solo lectura |
+| Confusión entre implementación y referencia del curso | Referencia en rama `reference-original`; código en raíz del repo |
 | `.env` con keys de ejemplo | Copiar `.env.example` y poner keys reales de Google y Groq; **nunca commitear** |
 
 ---
@@ -193,7 +193,7 @@ uvicorn api.main:app --host 127.0.0.1 --port 8080 --reload
 ### Qué se desarrolló
 
 - `tests/test_unit_cases.py` — `test_home`, `test_health`, `test_generate_session_id_format`
-- `.github/workflows/version_luiram-ci.yaml` (raíz del repo)
+- `.github/workflows/ci.yaml`
 
 ### Verificación
 
@@ -206,7 +206,7 @@ pytest tests/ -v
 | Dificultad | Solución |
 |------------|----------|
 | Primer push CI falló | Corregir workflow/rutas; pushes posteriores OK |
-| Workflow en raíz vs `version_luiram/` | CI activo en **raíz**: `version_luiram-ci.yaml` |
+| Workflow en raíz | CI activo: `ci.yaml` |
 | Workflow ECS (`aws.yaml`) rojo por credenciales AWS | Esperado; **desactivado** en Modo B |
 
 ---
@@ -229,7 +229,7 @@ docker run --rm -p 8080:8080 --env-file .env document-portal-luiram
 
 | Dificultad | Solución |
 |------------|----------|
-| `git add` desde dentro de `version_luiram/` | Usar rutas desde raíz del repo |
+| `git add` con rutas relativas incorrectas | Usar rutas desde raíz del repo |
 | ¿Hace falta Conda para Docker? | **No**; Docker usa su propia imagen Python |
 | Persistir FAISS entre reinicios | Volúmenes `-v` para `data/` y `faiss_index/` (opcional) |
 
@@ -286,7 +286,7 @@ Ver tabla completa en [`.cursor/skills/document-portal-luiram/troubleshooting.md
 
 ## Teardown (Modo B)
 
-Guía paso a paso en consola: **`version_luiram/TEARDOWN-AWS.md`**
+Guía paso a paso en consola: **`TEARDOWN-AWS.md`**
 
 Orden recomendado para apagar costos:
 
@@ -303,7 +303,6 @@ Orden recomendado para apagar costos:
 
 ```powershell
 # Local
-cd version_luiram
 uvicorn api.main:app --host 127.0.0.1 --port 8080 --reload
 pytest tests/ -v
 

@@ -1,4 +1,4 @@
-# Python cache & virtualenv
+﻿# Python cache & virtualenv
 __pycache__/
 *.py[cod]
 *.so
@@ -29,6 +29,7 @@ main_archive/
 # Secrets & configs
 .env
 .env.*
+!.env.example
 
 # Logs
 logs/
@@ -37,4 +38,5 @@ logs/
 # Build/Dist
 dist/
 build/
+document_portal_luiram.egg-info/
 document_portal.egg-info/

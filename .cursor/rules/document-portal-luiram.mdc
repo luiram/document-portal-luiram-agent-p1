@@ -1,0 +1,14 @@
+﻿---
+description: Contexto y trazabilidad del Document Portal
+alwaysApply: true
+---
+
+# Document Portal
+
+Al trabajar en este proyecto:
+
+1. **Escribir código** en la raíz del repo (`api/`, `src/`, `utils/`, etc.).
+2. **Consultar** `PLAN.md` para la fase actual y marcar avance al terminar cada sesión.
+3. **Código de referencia del curso:** rama `reference-original` (solo lectura).
+4. **Actualizar** `AGENTS.md` sección "Progreso actual" al completar una fase.
+5. **No commitear** `.env`, `env/`, `data/`, `faiss_index/`, `logs/`.

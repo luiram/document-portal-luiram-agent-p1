@@ -1,4 +1,5 @@
-import importlib.metadata
+﻿import importlib.metadata
+
 packages = [
     "langchain",
     "python-dotenv",
@@ -9,7 +10,6 @@ packages = [
     "faiss-cpu",
     "structlog",
     "PyMuPDF",
-    "pylint",
     "langchain-core",
     "pytest",
     "streamlit",
@@ -17,7 +17,7 @@ packages = [
     "uvicorn",
     "python-multipart",
     "docx2txt",
-    "pypdf"
+    "pypdf",
 ]
 for pkg in packages:
     try:
@@ -25,7 +25,3 @@ for pkg in packages:
         print(f"{pkg}=={version}")
     except importlib.metadata.PackageNotFoundError:
         print(f"{pkg} (not installed)")
-
-# # serve static & templates
-# app.mount("/static", StaticFiles(directory="../static"), name="static")
-# templates = Jinja2Templates(directory="../templates")

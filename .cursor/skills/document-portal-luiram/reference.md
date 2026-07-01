@@ -1,17 +1,17 @@
-# Reference — Document Portal version_luiram
+# Reference — Document Portal
 
 ## Canonical documentation
 
 The full phase-by-phase retrospective (what was built, difficulties, solutions) lives in:
 
-**`version_luiram/IMPLEMENTACION-FASES.md`**
+**`IMPLEMENTACION-FASES.md`**
 
 Read that file for detailed narrative per phase (0–12).
 
 ## Project layout
 
 ```
-version_luiram/
+.
 ├── api/main.py              # FastAPI + endpoints
 ├── config/config.yaml       # LLM, embeddings, RAG params
 ├── utils/model_loader.py    # ApiKeyManager + ModelLoader
@@ -54,17 +54,15 @@ Replace `ACCOUNT_ID` with your AWS account.
 | Log group | `/ecs/document-portal-td` |
 | Region | `us-east-2` |
 
-## Related repo files (root)
+## Related repo files
 
 | File | Notes |
 |------|-------|
-| `.github/workflows/version_luiram-ci.yaml` | Active CI for tests |
-| `.github/workflows/aws.yaml` | ECS deploy — keep disabled for Modo B |
-| `.github/workflows/task_definition.json` | Reference only (other account/region) |
-| `incline_policy.json` | IAM policy templates — adapt ARNs |
+| `.github/workflows/ci.yaml` | Active CI for tests |
+| Branch `reference-original` | Course reference code (read-only) |
 
 ## Retaking work in Cursor
 
-User prompt: *"Continúa el plan en version_luiram según PLAN.md y AGENTS.md"*
+User prompt: *"Continúa el plan según PLAN.md y AGENTS.md"*
 
 Agent should load this skill when AWS deploy or phase continuation is involved.

@@ -133,5 +133,5 @@ $service = "document-portal-td-service-pir4vo0a"
 ## Después del teardown
 
 - La app sigue disponible **en local** (`uvicorn` / Docker con `.env`)
-- CI GitHub (`version_luiram-ci.yaml`) no se ve afectado
+- CI GitHub (`ci.yaml`) no se ve afectado
 - Workflow `aws.yaml` puede seguir desactivado

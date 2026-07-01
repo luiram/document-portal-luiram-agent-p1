@@ -1,25 +1,25 @@
 ---
 name: document-portal-luiram
 description: >-
-  Guides step-by-step implementation of Document Portal in version_luiram/
-  (phases 0-12) and AWS Modo B deployment (ECS Fargate, ECR, Secrets Manager,
-  IAM). Use when continuing PLAN.md, deploying document-portal-luiram to AWS,
-  troubleshooting ECS/ECR/secrets, or retaking the version_luiram build.
+  Guides step-by-step implementation of Document Portal (phases 0-12) and AWS
+  Modo B deployment (ECS Fargate, ECR, Secrets Manager, IAM). Use when
+  continuing PLAN.md, deploying document-portal-luiram to AWS, troubleshooting
+  ECS/ECR/secrets, or retaking the build.
 ---
 
-# Document Portal — version_luiram
+# Document Portal
 
 ## Scope
 
-- **Write code only in** `version_luiram/`
-- **Reference (read-only):** repo root (`api/`, `src/`, `utils/`, etc.)
+- **Write code** in the repo root (`api/`, `src/`, `utils/`, etc.)
+- **Course reference (read-only):** branch `reference-original`
 - **Never commit:** `.env`, `env/`, API keys
 
 ## Stack defaults
 
 | Component | Value |
 |-----------|--------|
-| Python | 3.10 (Conda `version_luiram/env/`) |
+| Python | 3.10 (Conda `env/`) |
 | Embeddings | `models/gemini-embedding-001` (Google) |
 | LLM | Groq `llama-3.3-70b-versatile` |
 | `LLM_PROVIDER` | `groq` (required in local `.env` **and** ECS task env) |
@@ -27,7 +27,7 @@ description: >-
 
 ## Phase workflow (0–12)
 
-Validate each phase before continuing. Full history: [reference.md](reference.md) and `version_luiram/IMPLEMENTACION-FASES.md`.
+Validate each phase before continuing. Full history: [reference.md](reference.md) and `IMPLEMENTACION-FASES.md`.
 
 ```
 - [ ] 0a  PLAN.md, AGENTS.md, Cursor rule
@@ -41,7 +41,7 @@ Validate each phase before continuing. Full history: [reference.md](reference.md
 - [ ] 7   DocumentComparatorLLM → DataFrame Page/Changes
 - [ ] 8   ConversationalRAG → index + invoke
 - [ ] 9   api/main.py + templates + static → /health 200
-- [ ] 10  pytest + version_luiram-ci.yaml
+- [ ] 10  pytest + ci.yaml
 - [ ] 11  Dockerfile + docker run --env-file .env
 - [ ] 12  AWS Modo B (manual) — see below
 ```
@@ -49,7 +49,6 @@ Validate each phase before continuing. Full history: [reference.md](reference.md
 ## Local verification commands
 
 ```powershell
-cd version_luiram
 python -c "import langchain, fastapi, faiss; print('OK')"
 python -m utils.model_loader
 pytest tests/ -v
@@ -156,7 +155,7 @@ aws iam create-service-linked-role --aws-service-name ecs.amazonaws.com
 
 ## Teardown order
 
-Full console guide: `version_luiram/TEARDOWN-AWS.md` (use **root** console; `luiram-cli` lacks ECS permissions).
+Full console guide: `TEARDOWN-AWS.md` (use **root** console; `luiram-cli` lacks ECS permissions).
 
 1. ECS service desired count → 0, delete service, delete cluster
 2. ECR repo/images
@@ -170,6 +169,6 @@ See [troubleshooting.md](troubleshooting.md) for error → solution mapping.
 
 ## Additional resources
 
-- Full phase retrospective: `version_luiram/IMPLEMENTACION-FASES.md`
-- Live checklist: `version_luiram/PLAN.md`
-- Agent context: `version_luiram/AGENTS.md`
+- Full phase retrospective: `IMPLEMENTACION-FASES.md`
+- Live checklist: `PLAN.md`
+- Agent context: `AGENTS.md`
